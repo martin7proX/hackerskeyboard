@@ -1365,7 +1365,7 @@ public class LatinIME extends InputMethodService implements
                 return true;
             }
         }
-
+/*
         // 2. Prevod znaku z BT klavesnice podle prave zvoleneho jazyka v klavesnici
         if (event.getDeviceId() > 0 && !event.isCtrlPressed() && !event.isAltPressed() && !event.isMetaPressed()) {
             String lang = (mLanguageSwitcher != null) ? mLanguageSwitcher.getInputLanguage() : "en";
@@ -1380,7 +1380,7 @@ public class LatinIME extends InputMethodService implements
                 }
             }
         }
-		
+*/		
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
             android.widget.Toast.makeText(
