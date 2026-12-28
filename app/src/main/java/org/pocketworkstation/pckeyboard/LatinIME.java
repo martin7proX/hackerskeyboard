@@ -1308,9 +1308,78 @@ public class LatinIME extends InputMethodService implements
         nm.notify(999, b.build());
     }
 
+    private char translateHardwareKey(int keyCode, boolean shifted) {
+        if (mKeyboardSwitcher == null) return 0;
+        if (mKeyboardSwitcher.getInputView() == null) {
+            mKeyboardSwitcher.makeKeyboards(true);
+        }
+        LatinKeyboardView inputView = mKeyboardSwitcher.getInputView();
+        if (inputView == null || inputView.getKeyboard() == null) return 0;
+
+        int[] qwertyCodes = {
+            KeyEvent.KEYCODE_GRAVE, KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_3, KeyEvent.KEYCODE_4,
+            KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_7, KeyEvent.KEYCODE_8, KeyEvent.KEYCODE_9,
+            KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_MINUS, KeyEvent.KEYCODE_EQUALS,
+            KeyEvent.KEYCODE_Q, KeyEvent.KEYCODE_W, KeyEvent.KEYCODE_E, KeyEvent.KEYCODE_R, KeyEvent.KEYCODE_T,
+            KeyEvent.KEYCODE_Y, KeyEvent.KEYCODE_U, KeyEvent.KEYCODE_I, KeyEvent.KEYCODE_O, KeyEvent.KEYCODE_P,
+            KeyEvent.KEYCODE_LEFT_BRACKET, KeyEvent.KEYCODE_RIGHT_BRACKET,
+            KeyEvent.KEYCODE_A, KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_D, KeyEvent.KEYCODE_F, KeyEvent.KEYCODE_G,
+            KeyEvent.KEYCODE_H, KeyEvent.KEYCODE_J, KeyEvent.KEYCODE_K, KeyEvent.KEYCODE_L,
+            KeyEvent.KEYCODE_SEMICOLON, KeyEvent.KEYCODE_APOSTROPHE, KeyEvent.KEYCODE_BACKSLASH,
+            KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_X, KeyEvent.KEYCODE_C, KeyEvent.KEYCODE_V, KeyEvent.KEYCODE_B,
+            KeyEvent.KEYCODE_N, KeyEvent.KEYCODE_M, KeyEvent.KEYCODE_COMMA, KeyEvent.KEYCODE_PERIOD, KeyEvent.KEYCODE_SLASH
+        };
+
+        int targetIndex = -1;
+        for (int i = 0; i < qwertyCodes.length; i++) {
+            if (qwertyCodes[i] == keyCode) {
+                targetIndex = i;
+                break;
+            }
+        }
+        if (targetIndex == -1) return 0;
+
+        int currentIndex = 0;
+        for (Keyboard.Key key : inputView.getKeyboard().getKeys()) {
+            if (key.codes != null && key.codes.length > 0 && key.codes[0] > 32) {
+                if (currentIndex == targetIndex) {
+                    char ch = (char) key.codes[0];
+                    return shifted ? Character.toUpperCase(ch) : ch;
+                }
+                currentIndex++;
+            }
+        }
+        return 0;
+    }
+	
 	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
 		android.util.Log.e("KLAVESY", "onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+        // 1. Prepinani jazyku na BT klavesnici pomoci Ctrl + Mezernik (code 62)
+        if (keyCode == KeyEvent.KEYCODE_SPACE && event.isCtrlPressed()) {
+            if (mLanguageSwitcher != null && mLanguageSwitcher.getLocaleCount() > 1) {
+                mLanguageSwitcher.next();
+                mLanguageSwitcher.persist();
+                reloadKeyboards();
+                android.util.Log.e("KLAVESY", "Jazyk prepnut na: " + mLanguageSwitcher.getInputLanguage());
+                return true;
+            }
+        }
+
+        // 2. Prevod znaku z BT klavesnice podle prave zvoleneho jazyka v klavesnici
+        if (event.getDeviceId() > 0 && !event.isCtrlPressed() && !event.isAltPressed() && !event.isMetaPressed()) {
+            String lang = (mLanguageSwitcher != null) ? mLanguageSwitcher.getInputLanguage() : "en";
+            if (lang != null && !lang.startsWith("en")) {
+                char mapped = translateHardwareKey(keyCode, event.isShiftPressed());
+                if (mapped != 0) {
+                    InputConnection ic = getCurrentInputConnection();
+                    if (ic != null) {
+                        ic.commitText(String.valueOf(mapped), 1);
+                        return true;
+                    }
+                }
+            }
+        }
 		
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
