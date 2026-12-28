@@ -1265,13 +1265,20 @@ public class LatinIME extends InputMethodService implements
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
-            if (event.isCtrlPressed() && mLanguageSwitcher != null && mLanguageSwitcher.getLocaleCount() > 1) {
-                mLanguageSwitcher.next();
-                mLanguageSwitcher.persist();
-                if (mKeyboardSwitcher != null) {
-                    mKeyboardSwitcher.makeKeyboards(true);
-                }
-                updateInputViewShown();
+            android.widget.Toast.makeText(
+                getApplicationContext(),
+                "SPACE: ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed() + " meta=" + event.getMetaState(),
+                android.widget.Toast.LENGTH_SHORT
+            ).show();
+
+            if (event.isCtrlPressed() || event.isAltPressed()) {
+                toggleLanguage(true, true);
+                String lang = (mLanguageSwitcher != null) ? mLanguageSwitcher.getInputLanguage() : "null";
+                android.widget.Toast.makeText(
+                    getApplicationContext(),
+                    "Jazyk prepnut na: " + lang,
+                    android.widget.Toast.LENGTH_SHORT
+                ).show();
                 return true;
             }
             break;
