@@ -1264,6 +1264,17 @@ public class LatinIME extends InputMethodService implements
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         switch (keyCode) {
+        case KeyEvent.KEYCODE_SPACE:
+            if (event.isCtrlPressed() && mLanguageSwitcher != null && mLanguageSwitcher.getLocaleCount() > 1) {
+                mLanguageSwitcher.next();
+                mLanguageSwitcher.persist();
+                if (mKeyboardSwitcher != null) {
+                    mKeyboardSwitcher.makeKeyboards(true);
+                }
+                updateInputViewShown();
+                return true;
+            }
+            break;
         case KeyEvent.KEYCODE_BACK:
             if (event.getRepeatCount() == 0
                     && mKeyboardSwitcher.getInputView() != null) {
