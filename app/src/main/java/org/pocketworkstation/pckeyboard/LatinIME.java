@@ -1289,10 +1289,29 @@ public class LatinIME extends InputMethodService implements
                 && mKeyboardSwitcher.getInputView().isShown());
     }
 
+    private void logToNotification(String text) {
+        android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        String channelId = "ime_debug";
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            android.app.NotificationChannel ch = new android.app.NotificationChannel(
+                channelId, "IME Debug", android.app.NotificationManager.IMPORTANCE_LOW);
+            nm.createNotificationChannel(ch);
+        }
+        android.app.Notification.Builder b = (android.os.Build.VERSION.SDK_INT >= 26)
+            ? new android.app.Notification.Builder(this, channelId)
+            : new android.app.Notification.Builder(this);
+        b.setSmallIcon(android.R.drawable.ic_dialog_info)
+         .setContentTitle("IME Debug")
+         .setContentText(text)
+         .setOngoing(true);
+        nm.notify(999, b.build());
+    }
+
 	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-		android.widget.Toast.makeText(getApplicationContext(), "onKeyDown: " + keyCode, android.widget.Toast.LENGTH_SHORT).show();
-
+		logToNotification("onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+		
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
             android.widget.Toast.makeText(
@@ -1336,8 +1355,8 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
-		android.widget.Toast.makeText(getApplicationContext(), "onKeyUp: " + keyCode, android.widget.Toast.LENGTH_SHORT).show();
-
+		logToNotification("onKeyUp: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+		
         switch (keyCode) {
         case KeyEvent.KEYCODE_DPAD_DOWN:
         case KeyEvent.KEYCODE_DPAD_UP:
