@@ -699,7 +699,22 @@ public class LatinIME extends InputMethodService implements
         mConfigurationChanging = true;
         super.onConfigurationChanged(conf);
         mConfigurationChanging = false;
+
+        boolean hasHard = (conf.keyboard != android.content.res.Configuration.KEYBOARD_NOKEYS)
+                && (conf.hardKeyboardHidden == android.content.res.Configuration.HARDKEYBOARDHIDDEN_NO);
+        boolean isPort = (conf.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT);
+        boolean show = onEvaluateInputViewShown();
+
+        android.widget.Toast.makeText(
+            this,
+            "Port:" + isPort + " | HW:" + hasHard + " (kbd=" + conf.keyboard + ",hid=" + conf.hardKeyboardHidden + ") | Show:" + show,
+            android.widget.Toast.LENGTH_LONG
+        ).show();
+
         updateInputViewShown();
+        if (!show) {
+            hideWindow();
+        }
     }
 
     @Override
@@ -1158,7 +1173,7 @@ public class LatinIME extends InputMethodService implements
 //                );
         // TODO: Remove this if we support candidates with hard keyboard
         boolean visible = shown
-        && onEvaluateInputViewShown()
+        && ()
         && mKeyboardSwitcher.getInputView() != null
         && isPredictionOn()
         && (needsInputViewShown
@@ -1189,11 +1204,15 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public boolean onEvaluateInputViewShown() {
-        boolean parent = super.onEvaluateInputViewShown();
-        if (!parent) {
+        super.onEvaluateInputViewShown();
+        android.content.res.Configuration config = getResources().getConfiguration();
+        boolean hasHardKeyboard = (config.keyboard != android.content.res.Configuration.KEYBOARD_NOKEYS)
+                && (config.hardKeyboardHidden == android.content.res.Configuration.HARDKEYBOARDHIDDEN_NO);
+
+        if (hasHardKeyboard) {
             boolean sysSetting = android.provider.Settings.Secure.getInt(
                 getContentResolver(), "show_ime_with_hard_keyboard", 0) == 1;
-            boolean isPortrait = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+            boolean isPortrait = (config.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT);
             return isPortrait && (mForceKeyboardOn || sysSetting);
         }
         return true;
