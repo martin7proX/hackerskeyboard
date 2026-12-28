@@ -1310,7 +1310,7 @@ public class LatinIME extends InputMethodService implements
 
 	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-		logToNotification("onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+		android.util.Log.e("KLAVESY", "onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
 		
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
@@ -1355,7 +1355,8 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
-		logToNotification("onKeyUp: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+		android.util.Log.e("KLAVESY", "onKeyUp: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+
 		
         switch (keyCode) {
         case KeyEvent.KEYCODE_DPAD_DOWN:
