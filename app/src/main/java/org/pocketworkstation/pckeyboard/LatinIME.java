@@ -703,7 +703,7 @@ public class LatinIME extends InputMethodService implements
         boolean hasHard = (conf.keyboard != android.content.res.Configuration.KEYBOARD_NOKEYS)
                 && (conf.hardKeyboardHidden == android.content.res.Configuration.HARDKEYBOARDHIDDEN_NO);
         boolean isPort = (conf.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT);
-        boolean show = shouldShowForConfig(conf);
+        boolean show = !hasHard || (isPort && (mForceKeyboardOn || sysSetting));
 
         android.widget.Toast.makeText(
             this,
