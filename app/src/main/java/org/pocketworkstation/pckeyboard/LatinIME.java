@@ -1355,6 +1355,27 @@ public class LatinIME extends InputMethodService implements
 	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
 		android.util.Log.e("KLAVESY", "onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+
+		if (keyCode == KeyEvent.KEYCODE_SPACE && (event.isCtrlPressed() || event.isAltPressed())) {
+            android.util.Log.e("KLAVESY", "Zachycena zkratka: ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+            try {
+                boolean switched = false;
+                if (android.os.Build.VERSION.SDK_INT >= 28) {
+                    switched = switchToNextInputMethod(false);
+                } else {
+                    android.view.inputmethod.InputMethodManager imm =
+                        (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                    if (imm != null) {
+                        switched = imm.switchToNextInputMethod(getWindow().getWindow().getAttributes().token, false);
+                    }
+                }
+                android.util.Log.e("KLAVESY", "Vysledek switchToNextInputMethod: " + switched);
+            } catch (Exception e) {
+                android.util.Log.e("KLAVESY", "Chyba pri prepinani: " + e.getMessage());
+            }
+            return true;
+        }
+
 /*
         // 1. Prepinani jazyku na BT klavesnici pomoci Ctrl + Mezernik (code 62)
         if (keyCode == KeyEvent.KEYCODE_SPACE && event.isCtrlPressed()) {
