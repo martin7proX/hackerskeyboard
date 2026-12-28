@@ -712,7 +712,9 @@ public class LatinIME extends InputMethodService implements
         ).show();
 
         updateInputViewShown();
-        if (!show) {
+        if (show) {
+            showWindow(true);
+        } else {
             hideWindow();
         }
     }
