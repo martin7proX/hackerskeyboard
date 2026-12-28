@@ -715,7 +715,7 @@ public class LatinIME extends InputMethodService implements
         if (show) {
             showWindow(true);
         } else {
-            hideWindow();
+			requestHideSelf(0);
         }
     }
 
