@@ -436,20 +436,20 @@ public class LatinIME extends InputMethodService implements
         prefs.registerOnSharedPreferenceChangeListener(this);
         setNotification(mKeyboardNotification);
     
-	    // Automaticka registrace vsech jazyku z nastaveni klavesnice pro HW klavesnici
+        // Automaticka registrace vsech jazyku z nastaveni klavesnice pro HW klavesnici
         try {
             android.view.inputmethod.InputMethodManager imm =
                 (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
             String packageName = getPackageName();
-            String[] locales = mLanguageSwitcher.getLocales();
+            java.util.Locale[] locales = mLanguageSwitcher.getLocales();
             if (imm != null && locales != null && locales.length > 0) {
                 android.view.inputmethod.InputMethodSubtype[] subtypes =
                     new android.view.inputmethod.InputMethodSubtype[locales.length];
                 for (int i = 0; i < locales.length; i++) {
-                    subtypes[i] = new android.view.inputmethod.InputMethodSubtype.InputSubtypeBuilder()
+                    subtypes[i] = new android.view.inputmethod.InputMethodSubtype.InputMethodSubtypeBuilder()
                         .setSubtypeNameResId(0)
                         .setSubtypeIconResId(R.drawable.icon)
-                        .setSubtypeLocale(locales[i])
+                        .setSubtypeLocale(locales[i].toString())
                         .setSubtypeMode("keyboard")
                         .build();
                 }
@@ -463,7 +463,6 @@ public class LatinIME extends InputMethodService implements
                 "Chyba HW jazyku: " + e.getMessage(),
                 android.widget.Toast.LENGTH_LONG).show();
         }
-
 }
 
     private int getKeyboardModeNum(int origMode, int override) {
