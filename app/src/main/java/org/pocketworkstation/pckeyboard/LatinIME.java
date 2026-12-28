@@ -1355,6 +1355,7 @@ public class LatinIME extends InputMethodService implements
 	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
 		android.util.Log.e("KLAVESY", "onKeyDown: code=" + keyCode + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed());
+/*
         // 1. Prepinani jazyku na BT klavesnici pomoci Ctrl + Mezernik (code 62)
         if (keyCode == KeyEvent.KEYCODE_SPACE && event.isCtrlPressed()) {
             if (mLanguageSwitcher != null && mLanguageSwitcher.getLocaleCount() > 1) {
@@ -1365,6 +1366,7 @@ public class LatinIME extends InputMethodService implements
                 return true;
             }
         }
+*/
 /*
         // 2. Prevod znaku z BT klavesnice podle prave zvoleneho jazyka v klavesnici
         if (event.getDeviceId() > 0 && !event.isCtrlPressed() && !event.isAltPressed() && !event.isMetaPressed()) {
