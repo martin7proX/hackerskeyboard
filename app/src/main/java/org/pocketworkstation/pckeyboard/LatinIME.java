@@ -1188,10 +1188,10 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public boolean onEvaluateInputViewShown() {
-    	boolean parent = super.onEvaluateInputViewShown();
-    	boolean wanted = mForceKeyboardOn || parent;
-    	//Log.i(TAG, "OnEvaluateInputViewShown, parent=" + parent + " + " wanted=" + wanted);
-    	return wanted;
+        boolean parent = super.onEvaluateInputViewShown();
+        boolean sysSetting = android.provider.Settings.Secure.getInt(
+            getContentResolver(), "show_ime_with_hard_keyboard", 0) == 1;
+        return mForceKeyboardOn || parent || sysSetting;
     }
 
     @Override
