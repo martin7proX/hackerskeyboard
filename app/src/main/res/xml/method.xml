@@ -26,48 +26,56 @@
         android:supportsSwitchingToNextInputMethod="true">
 
     <subtype
+        android:subtypeId="1"
         android:icon="@drawable/icon"
-        android:label="English (US) - QWERTY"
+        android:label="English (US)"
         android:imeSubtypeLocale="en_US"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=qwerty,AsciiCapable" />
     <subtype
-        android:icon="@drawable/icon"
-        android:label="Čeština (QWERTY)"
-        android:imeSubtypeLocale="cs_CZ"
-        android:imeSubtypeMode="keyboard"
-        android:imeSubtypeExtraValue="KeyboardLayoutSet=qwerty" />
-    <subtype
+        android:subtypeId="2"
         android:icon="@drawable/icon"
         android:label="Čeština (QWERTZ)"
         android:imeSubtypeLocale="cs_CZ"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=qwertz" />
     <subtype
+        android:subtypeId="3"
         android:icon="@drawable/icon"
-        android:label="Slovenčina (QWERTY)"
-        android:imeSubtypeLocale="sk_SK"
+        android:label="Čeština (QWERTY)"
+        android:imeSubtypeLocale="cs"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=qwerty" />
     <subtype
+        android:subtypeId="4"
         android:icon="@drawable/icon"
         android:label="Slovenčina (QWERTZ)"
         android:imeSubtypeLocale="sk_SK"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=qwertz" />
     <subtype
+        android:subtypeId="5"
+        android:icon="@drawable/icon"
+        android:label="Slovenčina (QWERTY)"
+        android:imeSubtypeLocale="sk"
+        android:imeSubtypeMode="keyboard"
+        android:imeSubtypeExtraValue="KeyboardLayoutSet=qwerty" />
+    <subtype
+        android:subtypeId="6"
         android:icon="@drawable/icon"
         android:label="Deutsch (QWERTZ)"
         android:imeSubtypeLocale="de_DE"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=qwertz" />
     <subtype
+        android:subtypeId="7"
         android:icon="@drawable/icon"
         android:label="Русский"
         android:imeSubtypeLocale="ru_RU"
         android:imeSubtypeMode="keyboard"
         android:imeSubtypeExtraValue="KeyboardLayoutSet=east_slavic" />
     <subtype
+        android:subtypeId="8"
         android:icon="@drawable/icon"
         android:label="Polski (QWERTY)"
         android:imeSubtypeLocale="pl_PL"
