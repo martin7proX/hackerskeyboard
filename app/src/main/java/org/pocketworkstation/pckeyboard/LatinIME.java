@@ -1290,7 +1290,21 @@ public class LatinIME extends InputMethodService implements
     }
 
     @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+            android.widget.Toast.makeText(
+                getApplicationContext(),
+                "dispatchKeyEvent: code=" + event.getKeyCode() + " ctrl=" + event.isCtrlPressed() + " alt=" + event.isAltPressed(),
+                android.widget.Toast.LENGTH_SHORT
+            ).show();
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+	@Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
+		android.widget.Toast.makeText(getApplicationContext(), "onKeyDown: " + keyCode, android.widget.Toast.LENGTH_SHORT).show();
+
         switch (keyCode) {
         case KeyEvent.KEYCODE_SPACE:
             android.widget.Toast.makeText(
@@ -1334,6 +1348,8 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public boolean onKeyUp(int keyCode, KeyEvent event) {
+		android.widget.Toast.makeText(getApplicationContext(), "onKeyUp: " + keyCode, android.widget.Toast.LENGTH_SHORT).show();
+
         switch (keyCode) {
         case KeyEvent.KEYCODE_DPAD_DOWN:
         case KeyEvent.KEYCODE_DPAD_UP:
