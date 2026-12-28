@@ -715,7 +715,9 @@ public class LatinIME extends InputMethodService implements
         if (show) {
             showWindow(true);
         } else {
-			requestHideSelf(0);
+			    if (inputView != null) {
+                	inputView.setVisibility(android.view.View.GONE);
+            }
         }
     }
 
