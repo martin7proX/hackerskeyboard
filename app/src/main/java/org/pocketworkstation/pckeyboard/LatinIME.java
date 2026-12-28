@@ -699,6 +699,7 @@ public class LatinIME extends InputMethodService implements
         mConfigurationChanging = true;
         super.onConfigurationChanged(conf);
         mConfigurationChanging = false;
+        updateInputViewShown();
     }
 
     @Override
@@ -1157,7 +1158,7 @@ public class LatinIME extends InputMethodService implements
 //                );
         // TODO: Remove this if we support candidates with hard keyboard
         boolean visible = shown
-        && onEvaluateInputViewShown()
+        && ()
         && mKeyboardSwitcher.getInputView() != null
         && isPredictionOn()
         && (needsInputViewShown
@@ -1189,9 +1190,13 @@ public class LatinIME extends InputMethodService implements
     @Override
     public boolean onEvaluateInputViewShown() {
         boolean parent = super.onEvaluateInputViewShown();
-        boolean sysSetting = android.provider.Settings.Secure.getInt(
-            getContentResolver(), "show_ime_with_hard_keyboard", 0) == 1;
-        return mForceKeyboardOn || parent || sysSetting;
+        if (!parent) {
+            boolean sysSetting = android.provider.Settings.Secure.getInt(
+                getContentResolver(), "show_ime_with_hard_keyboard", 0) == 1;
+            boolean isPortrait = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+            return isPortrait && (mForceKeyboardOn || sysSetting);
+        }
+        return true;
     }
 
     @Override
