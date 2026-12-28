@@ -703,7 +703,7 @@ public class LatinIME extends InputMethodService implements
         boolean hasHard = (conf.keyboard != android.content.res.Configuration.KEYBOARD_NOKEYS)
                 && (conf.hardKeyboardHidden == android.content.res.Configuration.HARDKEYBOARDHIDDEN_NO);
         boolean isPort = (conf.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT);
-        boolean show = onEvaluateInputViewShown();
+        boolean show = shouldShowForConfig(conf);
 
         android.widget.Toast.makeText(
             this,
@@ -712,11 +712,15 @@ public class LatinIME extends InputMethodService implements
         ).show();
 
         updateInputViewShown();
+        android.view.View inputView = mKeyboardSwitcher.getInputView();
         if (show) {
+            if (inputView != null) {
+                inputView.setVisibility(android.view.View.VISIBLE);
+            }
             showWindow(true);
         } else {
-			    if (inputView != null) {
-                	inputView.setVisibility(android.view.View.GONE);
+            if (inputView != null) {
+                inputView.setVisibility(android.view.View.GONE);
             }
         }
     }
